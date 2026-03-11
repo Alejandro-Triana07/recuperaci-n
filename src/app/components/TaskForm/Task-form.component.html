@@ -1,0 +1,39 @@
+<!-- Formulario para registrar una nueva tarea -->
+<div class="form-container">
+  <h2>Nueva Tarea</h2>
+
+  <!-- Input del título vinculado con ngModel (two-way binding) -->
+  <div class="form-group">
+    <label for="title">Título</label>
+    <input
+      id="title"
+      type="text"
+      [(ngModel)]="newTask.title"
+      placeholder="Escribe el título..."
+    />
+  </div>
+
+  <!-- Textarea de descripción vinculada con ngModel -->
+  <div class="form-group">
+    <label for="description">Descripción</label>
+    <textarea
+      id="description"
+      [(ngModel)]="newTask.description"
+      placeholder="Escribe una descripción..."
+      rows="3"
+    ></textarea>
+  </div>
+
+  <!-- Select de prioridad vinculado con ngModel -->
+  <div class="form-group">
+    <label for="priority">Prioridad</label>
+    <select id="priority" [(ngModel)]="newTask.priority">
+      <option value="Alta">Alta</option>
+      <option value="Media">Media</option>
+      <option value="Baja">Baja</option>
+    </select>
+  </div>
+
+  <!-- Botón que llama al método addTask() para emitir la tarea al padre -->
+  <button class="btn-add" (click)="addTask()">Agregar Tarea</button>
+</div>

@@ -1,0 +1,102 @@
+.empty-msg {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+.task-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #ccc; // borde izquierdo por defecto
+
+  // Clase cuando la tarea está completada: fondo grisáceo
+  &.completed {
+    background-color: #f0f0f0;
+    opacity: 0.75;
+  }
+}
+
+// Colores del borde izquierdo según prioridad
+.priority-alta {
+  border-left-color: #e74c3c !important;
+}
+.priority-media {
+  border-left-color: #f39c12 !important;
+}
+.priority-baja {
+  border-left-color: #2ecc71 !important;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #333;
+  }
+
+  // Tachado cuando la tarea está completada
+  .strikethrough {
+    text-decoration: line-through;
+    color: #999;
+  }
+}
+
+// Badge de prioridad con color de fondo
+.badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: white;
+
+  &.priority-alta { background-color: #e74c3c; }
+  &.priority-media { background-color: #f39c12; }
+  &.priority-baja { background-color: #2ecc71; }
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 8px 0 4px;
+}
+
+.status {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+
+  button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 0.8; }
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+  }
+
+  .btn-complete {
+    background-color: #27ae60;
+    color: white;
+  }
+
+  .btn-delete {
+    background-color: #e74c3c;
+    color: white;
+  }
+}

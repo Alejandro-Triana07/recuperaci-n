@@ -1,0 +1,88 @@
+.app-container {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 0 16px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.app-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+// ── Contadores ──────────────────────────────────────
+.counters {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #4a90e2;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  min-width: 80px;
+
+  &.completed { background: #27ae60; }
+  &.pending   { background: #f39c12; }
+
+  .counter-number {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .counter-label {
+    font-size: 0.78rem;
+    margin-top: 4px;
+    opacity: 0.9;
+  }
+}
+
+// ── Controles de filtro y orden ──────────────────────
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  .group-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+    min-width: 70px;
+  }
+
+  button {
+    padding: 6px 14px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+
+    &:hover { background: #e8f0fe; border-color: #4a90e2; }
+
+    // Botón activo resaltado
+    &.active {
+      background: #4a90e2;
+      color: white;
+      border-color: #4a90e2;
+    }
+  }
+}

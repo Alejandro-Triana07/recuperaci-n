@@ -1,0 +1,43 @@
+<!-- Mensaje cuando no hay tareas en la lista -->
+<p *ngIf="tasks.length === 0" class="empty-msg">No hay tareas para mostrar.</p>
+
+<!-- Iteramos sobre la lista de tareas recibida del padre via @Input() -->
+<div
+  *ngFor="let task of tasks"
+  class="task-card"
+  [class.completed]="task.completed"
+  [ngClass]="getPriorityClass(task.priority)"
+>
+  <!-- Encabezado de la tarjeta con título y badge de prioridad -->
+  <div class="card-header">
+    <h3 [class.strikethrough]="task.completed">{{ task.title }}</h3>
+    <span class="badge" [ngClass]="getPriorityClass(task.priority)">
+      {{ task.priority }}
+    </span>
+  </div>
+
+  <!-- Descripción de la tarea -->
+  <p class="description">{{ task.description }}</p>
+
+  <!-- Estado actual de la tarea -->
+  <p class="status">
+    Estado: <strong>{{ task.completed ? 'Completada' : 'Pendiente' }}</strong>
+  </p>
+
+  <!-- Botones de acción: completar y eliminar -->
+  <div class="card-actions">
+    <!-- Botón para marcar como completada; emite el id al padre -->
+    <button
+      class="btn-complete"
+      (click)="completeTask(task.id)"
+      [disabled]="task.completed"
+    >
+      ✔ Completar
+    </button>
+
+    <!-- Botón para eliminar la tarea; emite el id al padre -->
+    <button class="btn-delete" (click)="deleteTask(task.id)">
+      ❌ Eliminar
+    </button>
+  </div>
+</div>
